@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taqdimot</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #0a0e1a;
+            color: #e2e8f0;
+        }
+        .slide-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 6rem 0;
+            border-bottom: 1px solid rgba(56, 189, 248, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        .slide-number {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            font-size: 6rem;
+            font-weight: 900;
+            color: rgba(56, 189, 248, 0.05);
+            z-index: 0;
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: 2rem;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #38bdf8, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .stat-box {
+            background: linear-gradient(145deg, #0f172a, #020617);
+            border: 1px solid #1e293b;
+            border-radius: 1.5rem;
+            transition: all 0.3s;
+        }
+        .stat-box:hover {
+            border-color: #38bdf8;
+            box-shadow: 0 0 30px rgba(56, 189, 248, 0.1);
+        }
+        .timeline-dot {
+            width: 16px;
+            height: 16px;
+            background: #38bdf8;
+            border-radius: 50%;
+            box-shadow: 0 0 20px #38bdf8;
+        }
+        .nav-dots {
+            position: fixed;
+            right: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            display: none;
+        }
+        @media (min-width: 1024px) {
+            .nav-dots { display: block; }
+        }
+        .dot {
+            width: 10px;
+            height: 10px;
+            background: #475569;
+            border-radius: 50%;
+            margin: 1rem 0;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .dot.active {
+            background: #38bdf8;
+            box-shadow: 0 0 15px #38bdf8;
+            transform: scale(1.5);
+        }
+        .dot:hover {
+            background: #94a3b8;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #020617; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(#2563eb, #06b6d4); border-radius: 10px; }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+<!-- Navigatsiya paneli (slaydlar uchun) -->
+<nav class="fixed w-full z-40 glass-card !bg-opacity-70 !rounded-none !border-t-0 !border-l-0 !border-r-0 border-b border-cyan-800/30 py-4">
+    <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+       
+        <div class="hidden lg:flex gap-6 text-sm font-medium">
+            <a href="#slide2" class="text-gray-300 hover:text-cyan-300">Biosignallar</a>
+            <a href="#slide3" class="text-gray-300 hover:text-cyan-300">Preprocessing</a>
+            <a href="#slide4" class="text-gray-300 hover:text-cyan-300">CNN</a>
+            <a href="#slide5" class="text-gray-300 hover:text-cyan-300">RNN/LSTM</a>
+            <a href="#slide6" class="text-gray-300 hover:text-cyan-300">Ilg'or modellar</a>
+            <a href="#slide7" class="text-gray-300 hover:text-cyan-300">Amaliyot</a>
+            <a href="#slide8" class="text-gray-300 hover:text-cyan-300">Xulosa</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Navigatsiya nuqtalari (o'ng tomonda) -->
+<div class="nav-dots">
+    <a href="#slide1" class="dot active block"></a>
+    <a href="#slide2" class="dot block"></a>
+    <a href="#slide3" class="dot block"></a>
+    <a href="#slide4" class="dot block"></a>
+    <a href="#slide5" class="dot block"></a>
+    <a href="#slide6" class="dot block"></a>
+    <a href="#slide7" class="dot block"></a>
+    <a href="#slide8" class="dot block"></a>
+</div>
+
+<!-- ==================== SLIDE 1: KIRISH ==================== -->
+<section id="slide1" class="slide-container bg-gradient-to-br from-slate-950 via-[#0b1120] to-slate-950">
+    <div class="slide-number">01</div>
+    <div class="absolute inset-0 opacity-10">
+        <div class="absolute top-20 left-20 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-20 right-20 w-96 h-96 bg-cyan-600/20 rounded-full blur-3xl"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 w-full">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+                
+                <h1 class="text-5xl lg:text-7xl font-extrabold leading-tight text-white mb-6">
+                    Biosignal Tahlilida <br>
+                    <span class="gradient-text">Chuqur O'qitish</span>
+                </h1>
+                <p class="text-xl text-gray-300 mb-8 leading-relaxed">
+                    Ushbu taqdimotda <strong class="text-cyan-300">EKG, EEG, EMG</strong> kabi inson fiziologik signallarini 
+                    <strong class="text-blue-300">CNN, RNN,</strong> kabi zamonaviy chuqur o'qitish 
+                    modellari yordamida qanday tahlil qilishni bosqichma-bosqich o'rganamiz.
+                </p>
+                
+            </div>
+            <div class="relative">
+                <img src="https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="AI Medical" class="rounded-3xl shadow-2xl border border-slate-700 w-full">
+                <div class="absolute -bottom-6 -left-6 w-full h-full border-2 border-cyan-500/20 rounded-3xl -z-10"></div>
+                <div class="glass-card p-6 mt-6 absolute -bottom-10 -right-5 max-w-xs">
+                    <i class="fas fa-quote-right text-cyan-400 text-2xl mb-2"></i>
+                    <p class="text-gray-300 text-sm italic">"Chuqur o'qitish biosignal tahlilida inson ko'zi ko'ra olmaydigan signallarni aniqlaydi."</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== SLIDE 2: BIOSIGNALLAR ASOSLARI ==================== -->
+<section id="slide2" class="slide-container bg-[#0a0f1e]">
+    <div class="slide-number">02</div>
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 w-full relative z-10">
+        <div class="text-center mb-12">
+            <span class="text-cyan-400 font-semibold tracking-wider"><i class="fas fa-heartbeat mr-2"></i>ASOSIY TUSHUNCHALAR</span>
+            <h2 class="text-4xl lg:text-5xl font-bold text-white mt-3">Biosignallar va ularning xususiyatlari</h2>
+            <p class="text-gray-400 text-lg max-w-3xl mx-auto mt-4">Inson tanasi elektr signallari orqali "gaplashadi". Bu signallarni tushunish — diagnostikaning birinchi qadami.</p>
+        </div>
+        
+        <div class="grid lg:grid-cols-3 gap-8">
+            <!-- EKG -->
+            <div class="glass-card p-8 hover:scale-[1.02] transition-transform duration-300">
+                <div class="w-16 h-16 bg-gradient-to-br from-red-600/20 to-rose-600/20 rounded-2xl flex items-center justify-center mb-6 border border-red-500/30">
+                    <i class="fas fa-heart-pulse text-4xl text-red-400"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-3">EKG (Elektrokardiogramma)</h3>
+                <p class="text-gray-400 mb-4">Yurak mushagining elektr faolligini qayd etadi.</p>
+                <ul class="space-y-2 text-gray-300 text-sm">
+                    <li class="flex gap-2"><span class="text-red-400">P to'lqini:</span> Bo'lmachalar qisqarishi</li>
+                    <li class="flex gap-2"><span class="text-red-400">QRS kompleksi:</span> Yurak qorinchalarining qisqarishi (eng kuchli signal)</li>
+                    <li class="flex gap-2"><span class="text-red-400">T to'lqini:</span> Qorinchalar bo'shashishi</li>
+                </ul>
+                <img src="https://images.pexels.com/photos/4386467/pexels-photo-4386467.jpeg?auto=compress&cs=tinysrgb&w=600" class="mt-6 rounded-xl w-full h-32 object-cover border border-slate-700">
+            </div>
+            <!-- EEG -->
+            <div class="glass-card p-8 hover:scale-[1.02] transition-transform duration-300">
+                <div class="w-16 h-16 bg-gradient-to-br from-purple-600/20 to-pink-600/20 rounded-2xl flex items-center justify-center mb-6 border border-purple-500/30">
+                    <i class="fas fa-brain text-4xl text-purple-400"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-3">EEG (Elektroensefalogramma)</h3>
+                <p class="text-gray-400 mb-4">Miya po'stlog'idagi elektr signallari.</p>
+                <ul class="space-y-2 text-gray-300 text-sm">
+                    <li class="flex gap-2"><span class="text-purple-400">Delta (0.5-4 Hz):</span> Chuqur uyqu paytida</li>
+                    <li class="flex gap-2"><span class="text-purple-400">Alfa (8-13 Hz):</span> Ko'z yumib, tinch o'tirganda</li>
+                    <li class="flex gap-2"><span class="text-purple-400">Beta (13-30 Hz):</span> Faol fikrlaganda ishlaganda</li>
+                </ul>
+                <img src="https://www.shutterstock.com/image-photo/kyiv-ukraine-november-18-2025-260nw-2704876467.jpg" class="mt-6 rounded-xl w-full h-32 object-cover border border-slate-700">
+            </div>
+            <!-- EMG -->
+            <div class="glass-card p-8 hover:scale-[1.02] transition-transform duration-300">
+                <div class="w-16 h-16 bg-gradient-to-br from-green-600/20 to-emerald-600/20 rounded-2xl flex items-center justify-center mb-6 border border-green-500/30">
+                    <i class="fas fa-person-running text-4xl text-green-400"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-3">EMG (Elektromiyogramma)</h3>
+                <p class="text-gray-400 mb-4">Mushak tolalarining elektr signallari.</p>
+                <ul class="space-y-2 text-gray-300 text-sm">
+                    <li class="flex gap-2"><span class="text-green-400">Sirt EMG:</span> Teri ustidan o'lchanadi</li>
+                    <li class="flex gap-2"><span class="text-green-400">Ignali EMG:</span> Mushak ichiga kiritiladi</li>
+                    <li class="flex gap-2"><span class="text-green-400">Amplituda:</span> 0.1 dan 5 millivoltgacha</li>
+                </ul>
+                <img src="https://images.pexels.com/photos/3912959/pexels-photo-3912959.jpeg?auto=compress&cs=tinysrgb&w=600" class="mt-6 rounded-xl w-full h-32 object-cover border border-slate-700">
+            </div>
+        </div>
+        
+        <!-- Signal xususiyatlari jadvali -->
+        <div class="glass-card p-6 mt-10 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+            <div><span class="block text-cyan-400 text-2xl font-bold">0.05-100 Hz</span><span class="text-gray-400 text-sm">EKG chastotasi<br>Yurak signali tebranish oralig'i</span></div>
+            <div><span class="block text-cyan-400 text-2xl font-bold">0.1-100 Hz</span><span class="text-gray-400 text-sm">EEG chastotasi<br>Miya signali tebranish oralig'i</span></div>
+            <div><span class="block text-cyan-400 text-2xl font-bold">10-500 Hz</span><span class="text-gray-400 text-sm">EMG chastotasi<br>Mushak signali tebranish oralig'i</span></div>
+            <div><span class="block text-cyan-400 text-2xl font-bold">~1 mV</span><span class="text-gray-400 text-sm">Signal amplitudasi<br>Signal kuchlanishi</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== SLIDE 3: PREPROCESSING ==================== -->
+<section id="slide3" class="slide-container bg-[#020617]">
+    <div class="slide-number">03</div>
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 w-full relative z-10">
+        <div class="text-center mb-12">
+            <span class="text-cyan-400 font-semibold"><i class="fas fa-filter mr-2"></i>SIGNALNI TOZALASH</span>
+            <h2 class="text-4xl lg:text-5xl font-bold text-white mt-3">Preprocessing: Shovqinlardan tozalash</h2>
+            <p class="text-gray-400 text-lg max-w-3xl mx-auto mt-4">Xom biosignallar doimo shovqinli bo'ladi. Kompyuterga o'rgatishdan oldin ularni tozalash — eng muhim qadam.</p>
+        </div>
+        
+        <div class="grid lg:grid-cols-2 gap-10 items-start">
+            <div>
+                <div class="space-y-6">
+                    <div class="glass-card p-6 flex gap-5">
+                        <div class="w-12 h-12 bg-blue-900/40 rounded-xl flex items-center justify-center text-blue-400"><i class="fas fa-bolt text-xl"></i></div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white">Tarmoq shovqini (50/60 Hz)</h4>
+                            <p class="text-gray-400">Notch filter yordamida kesib tashlanadi. Bu eng muhim qadamdir.</p>
+                        </div>
+                    </div>
+                    <div class="glass-card p-6 flex gap-5">
+                        <div class="w-12 h-12 bg-cyan-900/40 rounded-xl flex items-center justify-center text-cyan-400"><i class="fas fa-wave-square text-xl"></i></div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white">Bandpass Filtrlash</h4>
+                            <p class="text-gray-400">Past chastotali drift va yuqori chastotali shovqinlarni bir vaqtda olib tashlaydi. EKG uchun 0.5-40 Hz, EMG uchun 20-450 Hz.</p>
+                        </div>
+                    </div>
+                    <div class="glass-card p-6 flex gap-5">
+                        <div class="w-12 h-12 bg-purple-900/40 rounded-xl flex items-center justify-center text-purple-400"><i class="fas fa-chart-line text-xl"></i></div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white">Wavelet Denoising</h4>
+                            <p class="text-gray-400">Signalni turli chastota komponentlariga ajratib, shovqin koeffitsiyentlarini nolga tenglashtiradi. Ayniqsa EMG signallari uchun samarali.</p>
+                        </div>
+                    </div>
+                    <div class="glass-card p-6 flex gap-5">
+                        <div class="w-12 h-12 bg-indigo-900/40 rounded-xl flex items-center justify-center text-indigo-400"><i class="fas fa-arrows-left-right text-xl"></i></div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white">Normalizatsiya (Z-score, Min-Max)</h4>
+                            <p class="text-gray-400">Signal qiymatlarini [0,1] yoki standart normal taqsimotga keltiradi. Gradient descent tezligini oshiradi.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <div class="glass-card p-6">
+                    <h3 class="text-2xl font-bold text-white mb-4 flex items-center gap-2"><i class="fas fa-chart-bar text-cyan-400"></i>Filtrlash natijasi</h3>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4O9PzSqZrL5ip7-gWxZTWMCW1tZ5wTP_0aA&s" class="rounded-xl w-full mb-4 border border-slate-700">
+                    
+                    <div class="mt-6 p-4 bg-gradient-to-r from-blue-950/60 to-slate-800/60 rounded-xl border border-blue-800/30">
+                        <p class="text-gray-300 text-sm"><i class="fas fa-info-circle text-blue-400 mr-2"></i><strong>Muhim:</strong> Noto'g'ri filtrlash signalni buzishi va muhim diagnostik ma'lumotlarni yo'qotishi mumkin.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== SLIDE 4: CNN ==================== -->
+<section id="slide4" class="slide-container bg-[#0a0f1e]">
+    <div class="slide-number">04</div>
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 w-full relative z-10">
+        <div class="text-center mb-12">
+            <span class="text-cyan-400 font-semibold"><i class="fas fa-cube mr-2"></i>FAZOVIY XUSUSIYATLAR</span>
+            <h2 class="text-4xl lg:text-5xl font-bold text-white mt-3">Konvolyutsion Neyron Tarmoqlari (CNN)</h2>
+            <p class="text-gray-400 text-lg max-w-3xl mx-auto mt-4">CNN signallardagi mahalliy naqshlarni (pattern) avtomatik aniqlaydi. Tasvir tahlilidagi kabi, 1D va 2D konvolyutsiya qatlamlari qo'llaniladi.</p>
+        </div>
+        
+        <div class="grid lg:grid-cols-2 gap-10">
+            <div>
+                <div class="glass-card p-8 mb-6">
+                    <h3 class="text-2xl font-bold text-blue-300 flex items-center gap-3 mb-4"><i class="fas fa-chart-simple"></i>1D-CNN Arxitekturasi</h3>
+                    <p class="text-gray-300 mb-4">Signal to'g'ridan-to'g'ri 1D kernel bilan konvolyutsiya qilinadi. Kernel signal bo'ylab siljib, lokal xususiyatlarni ajratib oladi.</p>
+                    <div class="bg-slate-900/60 p-4 rounded-xl font-mono text-sm text-blue-300 border border-slate-700">
+                        Input (1000,) → Conv1D(64, kernel=5) → BatchNorm → ReLU → MaxPool(2) → Conv1D(128, kernel=5) → ... → Dense → Softmax
+                    </div>
+                </div>
+                <div class="glass-card p-8">
+                    <h3 class="text-2xl font-bold text-cyan-300 flex items-center gap-3 mb-4"><i class="fas fa-image"></i>2D-CNN + Spektrogramma</h3>
+                    <p class="text-gray-300 mb-4">Signal STFT orqali vaqt-chastota tasviriga aylantiriladi, so'ngra 2D CNN (ResNet, EfficientNet) klassifikatsiya qiladi.</p>
+                    <img src="https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=600" class="rounded-xl w-full border border-slate-600">
+                </div>
+            </div>
+            <div>
+                <div class="glass-card p-6">
+                    <h3 class="text-xl font-bold text-white mb-4"><i class="fas fa-microchip text-purple-400 mr-2"></i>Feature Extraction jarayoni</h3>
+                    <div class="relative pl-8 border-l-2 border-cyan-500/50 space-y-8">
+                        <div class="relative">
+                            <div class="absolute -left-[41px] w-6 h-6 bg-cyan-500/20 border-2 border-cyan-400 rounded-full flex items-center justify-center"><span class="w-2 h-2 bg-cyan-400 rounded-full"></span></div>
+                            <h4 class="font-bold text-white">1. Konvolyutsiya qatlami</h4>
+                            <p class="text-gray-400 text-sm">Kernel signal ustida siljiydi, har bir pozitsiyada nuqta ko'paytma hisoblanadi.</p>
+                        </div>
+                        <div class="relative">
+                            <div class="absolute -left-[41px] w-6 h-6 bg-blue-500/20 border-2 border-blue-400 rounded-full flex items-center justify-center"><span class="w-2 h-2 bg-blue-400 rounded-full"></span></div>
+                            <h4 class="font-bold text-white">2. ReLU Aktivatsiya</h4>
+                            <p class="text-gray-400 text-sm">Manfiy qiymatlarni nolga tenglashtirib, nochiziqlik kiritadi.</p>
+                        </div>
+                        <div class="relative">
+                            <div class="absolute -left-[41px] w-6 h-6 bg-purple-500/20 border-2 border-purple-400 rounded-full flex items-center justify-center"><span class="w-2 h-2 bg-purple-400 rounded-full"></span></div>
+                            <h4 class="font-bold text-white">3. Pooling (Max/Avg)</h4>
+                            <p class="text-gray-400 text-sm">O'lchamni kichraytirib, eng muhim xususiyatlarni saqlab qoladi.</p>
+                        </div>
+                        <div class="relative">
+                            <div class="absolute -left-[41px] w-6 h-6 bg-green-500/20 border-2 border-green-400 rounded-full flex items-center justify-center"><span class="w-2 h-2 bg-green-400 rounded-full"></span></div>
+                            <h4 class="font-bold text-white">4. Fully Connected</h4>
+                            <p class="text-gray-400 text-sm">Chiqarilgan xususiyatlar asosida klassifikatsiya.</p>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== SLIDE 5: RNN / LSTM ==================== -->
+<section id="slide5" class="slide-container bg-[#020617]">
+    <div class="slide-number">05</div>
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 w-full relative z-10">
+        <div class="text-center mb-12">
+            <span class="text-cyan-400 font-semibold"><i class="fas fa-clock mr-2"></i>VAQT KETMA-KETLIGI</span>
+            <h2 class="text-4xl lg:text-5xl font-bold text-white mt-3">RNN, LSTM va GRU</h2>
+            <p class="text-gray-400 text-lg max-w-3xl mx-auto mt-4">Tana signallari vaqt o'tishi bilan o'zgaradi. Bu tarmoq oldingi daqiqalarda nima bo'lganini eslab, keyingi nima bo'lishini bashorat qiladi.</p>
+        </div>
+        
+        <div class="grid lg:grid-cols-3 gap-8">
+            <div class="glass-card p-8">
+                <div class="text-5xl text-yellow-400 mb-4"><i class="fas fa-rotate-right"></i></div>
+                <h3 class="text-2xl font-bold text-white mb-3">Oddiy RNN</h3>
+                <p class="text-gray-400 mb-4">YHar bir qadamda oldingi qadamdan kelgan ma'lumotni yangi ma'lumot bilan qo'shib hisoblaydi. Kamchiligi: uzoq o'tmishdagi ma'lumotlarni tez unutib qo'yadi.</p>
+                <div class="bg-slate-800/50 p-3 rounded text-sm text-gray-300 border border-slate-700"> Yangi holat = Eski holat + Yangi signal</div>
+            </div>
+            <div class="glass-card p-8 border-cyan-500/30">
+                <div class="text-5xl text-cyan-400 mb-4"><i class="fas fa-memory"></i></div>
+                <h3 class="text-2xl font-bold text-cyan-300 mb-3">LSTM</h3>
+                <p class="text-gray-400 mb-4">Uchta "eshik" (darvoza) yordamida qaysi ma'lumotni eslab qolish, qaysi birini unutish kerakligini o'zi hal qiladi. Tana signallari uchun eng yaxshi tanlov.</p>
+                <ul class="text-sm text-gray-400 space-y-1">
+                    <li class="flex gap-2"><span class="text-red-400">•</span> <strong>Unutish eshigi:</strong> Keraksiz eski ma'lumotni o'chiradi</li>
+                    <li class="flex gap-2"><span class="text-green-400">•</span> <strong>Yozish eshigi:</strong> Yangi muhim ma'lumotni qo'shadi</li>
+                    <li class="flex gap-2"><span class="text-blue-400">•</span> <strong>O'qish eshigi:</strong> Kerakli ma'lumotni tashqariga chiqaradi</li>
+                </ul>
+            </div>
+            <div class="glass-card p-8">
+                <div class="text-5xl text-green-400 mb-4"><i class="fas fa-grip-lines"></i></div>
+                <h3 class="text-2xl font-bold text-white mb-3">GRU</h3>
+                <p class="text-gray-400 mb-4">LSTM ning soddalashtirilgan varianti. Ikkita darvoza (Reset, Update). Tezroq o'qitiladi, kamroq xotira talab qiladi.</p>
+                <div class="bg-slate-800/50 p-3 rounded text-sm text-gray-300"> Ikkita eshik: Yangilash va Qayta o'rnatish</div>
+            </div>
+        </div>
+        
+        <!-- Qiyosiy jadval -->
+        <div class="glass-card p-6 mt-10 overflow-x-auto">
+            <table class="w-full text-left text-gray-300">
+                <thead class="border-b border-slate-700">
+                    <tr><th class="pb-3 text-cyan-400">Xususiyat</th><th class="pb-3 text-cyan-400">RNN</th><th class="pb-3 text-cyan-400">LSTM</th><th class="pb-3 text-cyan-400">GRU</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-700">
+                    <tr><td class="py-3">Uzoq muddatli xotira</td><td>❌ Zaif</td><td>✅ Kuchli</td><td>✅ Yaxshi</td></tr>
+                    <tr><td class="py-3">Parametrlar soni</td><td>Kam</td><td>Ko'p</td><td>O'rtacha</td></tr>
+                    <tr><td class="py-3">Hisoblash tezligi</td><td>Tez</td><td>Sekinroq</td><td>Tez</td></tr>
+                    <tr><td class="py-3">Biosignal uchun moslik</td><td>Qisqa signallar</td><td>Uzun EKG/EEG</td><td>Real-vaqt EMG</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-8 flex justify-center">
+            <img src="https://images.pexels.com/photos/6804595/pexels-photo-6804595.jpeg?auto=compress&cs=tinysrgb&w=600" class="rounded-2xl border border-slate-600 w-full max-w-2xl">
+        </div>
+    </div>
+</section>
+
+<!-- ==================== SLIDE 6: ILG'OR MODELLAR ==================== -->
+<section id="slide6" class="slide-container bg-[#0a0f1e]">
+    <div class="slide-number">06</div>
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 w-full relative z-10">
+        <div class="text-center mb-12">
+            <span class="text-cyan-400 font-semibold"><i class="fas fa-rocket mr-2"></i>ZAMONAVIY YONDASHUVLAR</span>
+            <h2 class="text-4xl lg:text-5xl font-bold text-white mt-3">Ilg'or arxitekturalar</h2>
+            <p class="text-gray-400 text-lg max-w-3xl mx-auto mt-4">Attention, Transformer va Gibrid modellar biosignal tahlilida yangi ufqlarni ochmoqda.So'nggi yillarda yaratilgan yangi usullar tana signallarini tahlil qilishda ajoyib natijalar ko'rsatmoqda.</p>
+        </div>
+        
+        <div class="grid lg:grid-cols-2 gap-10">
+            <div class="glass-card p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 bg-amber-500/20 rounded-xl flex items-center justify-center text-amber-400 text-2xl"><i class="fas fa-eye"></i></div>
+                    <h3 class="text-2xl font-bold text-white">Attention Mexanizmi</h3>
+                </div>
+                <p class="text-gray-300 mb-4">Inson miyasi qanday qilib muhim narsalarga e'tibor qaratsa, bu usul ham kompyuterga signalning muhim qismlariga e'tibor qaratishni o'rgatadi. Masalan, miya signallarida qaysi kanal muhimroq ekanini avtomatik aniqlaydi.</p>
+                <div class="bg-gradient-to-r from-amber-950/30 to-slate-800/50 p-5 rounded-xl border border-amber-700/30">
+                    <span class="text-amber-300 font-mono">Attention(Q,K,V) = softmax(QK<sup>T</sup>/√d<sub>k</sub>)V</span> <br>Diqqat = Eng muhim joylarni belgilash
+                </div>
+                <img src="data:image/png;base64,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" class="mt-6 rounded-xl w-full border border-slate-700">
+            </div>
+            <div class="glass-card p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 bg-purple-500/20 rounded-xl flex items-center justify-center text-purple-400 text-2xl"><i class="fas fa-robot"></i></div>
+                    <h3 class="text-2xl font-bold text-white">Transformer (Vaqt qatorlari)</h3>
+                </div>
+                <p class="text-gray-300 mb-4">"Diqqat yetarli" shiori ostida yaratilgan bu tarmoq, hozirda eng kuchli usullardan biri hisoblanadi. Uzoq signallarni juda tez va aniq tahlil qila oladi.</p>
+                <ul class="space-y-2 text-gray-400 text-sm">
+                    <li class="flex gap-2"><span class="text-purple-400">✓</span> Bir vaqtning o'zida ko'p hisob-kitob qiladi (tez)</li>
+                    <li class="flex gap-2"><span class="text-purple-400">✓</span> Juda uzoq signallarni ham yaxshi tushunadi</li>
+                    <li class="flex gap-2"><span class="text-purple-400">✓</span> Ko'p kanalli signallar uchun ideal</li>
+                </ul>
+                <div class="mt-6 flex gap-2">
+                    <span class="px-3 py-1 bg-blue-900/40 text-blue-200 rounded-full text-xs">Parchalarga Bo'lish</span>
+                    <span class="px-3 py-1 bg-cyan-900/40 text-cyan-200 rounded-full text-xs">Joy Belgilash</span>
+                    <span class="px-3 py-1 bg-indigo-900/40 text-indigo-200 rounded-full text-xs">Ko'p Boshli Diqqat</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Gibrid modellar -->
+        <div class="glass-card p-8 mt-8">
+            <h3 class="text-2xl font-bold text-white mb-4 flex items-center gap-2"><i class="fas fa-code-merge text-emerald-400"></i>Gibrid Modellar (CNN + LSTM / CNN + Transformer)</h3>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <p class="text-gray-300 mb-3">Eng yaxshi amaliy natijalar gibrid arxitekturalarda kuzatiladi:</p>
+                    <ol class="list-decimal list-inside text-gray-400 space-y-2">
+                        <li>CNN qatlamlari signaldan fazoviy xususiyatlarni siqib oladi</li>
+                        <li>LSTM/Transformer bu xususiyatlar ketma-ketligini vaqt bo'ylab tahlil qiladi</li>
+                        <li>To'liq bog'langan qatlam yakuniy klassifikatsiyani amalga oshiradi</li>
+                    </ol>
+                </div>
+                <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-700">
+                    <span class="text-xs text-cyan-400 font-mono">Input → Conv1D → BatchNorm → MaxPool → LSTM(128) → Dropout → Dense → Softmax</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== SLIDE 7: AMALIYOT ==================== -->
+<section id="slide7" class="slide-container bg-[#020617]">
+    <div class="slide-number">07</div>
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 w-full relative z-10">
+        <div class="text-center mb-12">
+            <span class="text-cyan-400 font-semibold"><i class="fas fa-stethoscope mr-2"></i>REAL QO'LLANMALAR</span>
+            <h2 class="text-4xl lg:text-5xl font-bold text-white mt-3">Amaliy loyihalar va natijalar</h2>
+            <p class="text-gray-400 text-lg max-w-3xl mx-auto mt-4">Sun'iy aql allaqachon shifoxonalarda va laboratoriyalarda faol qo'llanilmoqda. Quyida real misollar.</p>
+        </div>
+        
+        <div class="grid lg:grid-cols-2 gap-8">
+            <div class="glass-card overflow-hidden">
+                <img src="https://images.pexels.com/photos/4386470/pexels-photo-4386470.jpeg?auto=compress&cs=tinysrgb&w=600" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-white flex items-center gap-2"><i class="fas fa-heart text-red-400"></i>Kardiologiya</h3>
+                    <p class="text-gray-400 mt-2">12 ta kanaldan olingan yurak signali asosida 15 dan ortiq turli xil aritmiya (yurak urishi buzilishi), infarkt (yurak xuruji) va yurak yetishmovchiligi 98.7% aniqlik bilan tashxislanadi.</p>
+                    <div class="flex gap-4 mt-4 text-sm">
+                        <span class="text-cyan-400"><i class="fas fa-check-circle"></i> PhysioNet</span>
+                        <span class="text-cyan-400"><i class="fas fa-check-circle"></i> MIT-BIH</span>
+                    </div>
+                </div>
+            </div>
+            <div class="glass-card overflow-hidden">
+                <img src="https://images.pexels.com/photos/8197515/pexels-photo-8197515.jpeg?auto=compress&cs=tinysrgb&w=600" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-white flex items-center gap-2"><i class="fas fa-hand-peace text-green-400"></i>Sun'iy Qo'l va Oyoqlar (Bionik Protezlar)</h3>
+                    <p class="text-gray-400 mt-2">Mushak signallari tahlil qilinib, bemor qanday harakat qilmoqchi ekani 95% aniqlikda bashorat qilinadi. Bu sun'iy qo'l yoki oyoqni fikr kuchi bilan boshqarish imkonini beradi.</p>
+                </div>
+            </div>
+            <div class="glass-card overflow-hidden">
+                <img src="https://images.pexels.com/photos/3913014/pexels-photo-3913014.jpeg?auto=compress&cs=tinysrgb&w=600" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-white flex items-center gap-2"><i class="fas fa-brain text-purple-400"></i>Nevrologiya</h3>
+                    <p class="text-gray-400 mt-2">Miya signallari tahlil qilinib, epilepsiya (tutqanoq) xuruji bo'lishidan 30 daqiqa oldin ogohlantirish beriladi. Aniqlik darajasi 94% ni tashkil etadi. Bu bemorlarga xavfsiz joyga o'tish imkonini beradi.</p>
+                </div>
+            </div>
+            <div class="glass-card overflow-hidden">
+                <img src="https://images.pexels.com/photos/7089401/pexels-photo-7089401.jpeg?auto=compress&cs=tinysrgb&w=600" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-white flex items-center gap-2"><i class="fas fa-bed text-blue-400"></i>Uyqu tahlili</h3>
+                    <p class="text-gray-400 mt-2">Miya, ko'z va mushak signallari asosida uyquning turli fazalari (yengil uyqu, chuqur uyqu, tush ko'rish fazasi) 90% dan yuqori aniqlikda avtomatik ravishda aniqlanadi.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Statistika paneli -->
+        
+    </div>
+</section>
+
+<!-- ==================== SLIDE 8: XULOSA ==================== -->
+<section id="slide8" class="slide-container bg-gradient-to-br from-[#0a0f1e] to-slate-950">
+    <div class="slide-number">08</div>
+    <div class="absolute inset-0 opacity-20">
+        <img src="https://images.pexels.com/photos/8386422/pexels-photo-8386422.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" class="w-full h-full object-cover">
+    </div>
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 w-full relative z-10 text-center">
+        
+        <h2 class="text-5xl lg:text-7xl font-bold text-white mb-6">Xulosa</h2>
+        <p class="text-xl text-gray-300 max-w-3xl mx-auto mb-10 leading-relaxed">
+           Chuqur o'rganish usullari tana signallarini tahlil qilishda katta o'zgarish yasadi. Signallarni to'g'ri tozalash, mos usulni tanlash va katta hajmdagi ma'lumotlar yordamida inson salomatligini erta aniqlash va hayot sifatini yaxshilash imkoniyatlari cheksizdir.
+        </p>
+        
+        <div class="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto mb-12">
+            <div class="glass-card p-6"><i class="fas fa-check-circle text-4xl text-green-400 mb-3"></i><h4 class="text-white font-bold">Aniqlik</h4><p class="text-gray-400 text-sm">99% gacha diagnostik aniqlik</p></div>
+            <div class="glass-card p-6"><i class="fas fa-bolt text-4xl text-yellow-400 mb-3"></i><h4 class="text-white font-bold">Tezlik</h4><p class="text-gray-400 text-sm">Real-vaqt tahlil imkoniyati</p></div>
+            <div class="glass-card p-6"><i class="fas fa-globe text-4xl text-blue-400 mb-3"></i><h4 class="text-white font-bold">Keng qamrov</h4><p class="text-gray-400 text-sm">EKG, EEG, EMG va boshqalar</p></div>
+        </div>
+        
+        <div class="flex flex-wrap justify-center gap-5">
+            <a href="#slide1" class="px-8 py-4 bg-gradient-to-r from-blue-600 to-cyan-600 text-white rounded-xl font-bold shadow-xl shadow-blue-600/30 transition flex items-center gap-2">
+                <i class="fas fa-arrow-up"></i> Boshiga qaytish
+            </a>
+           
+        </div>
+        
+        <div class="mt-16 text-gray-500 text-sm border-t border-slate-800 pt-8 max-w-3xl mx-auto">
+            Ochilov Adham
+        </div>
+    </div>
+</section>
+
+<script>
+    // Navigatsiya nuqtalarini yangilash (oddiy intersection observer)
+    const sections = document.querySelectorAll('.slide-container');
+    const dots = document.querySelectorAll('.nav-dots .dot');
+    
+    const observerOptions = {
+        root: null,
+        threshold: 0.4
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const id = entry.target.getAttribute('id');
+                dots.forEach((dot, idx) => {
+                    const href = dot.getAttribute('href');
+                    if (href === `#${id}`) {
+                        dot.classList.add('active');
+                    } else {
+                        dot.classList.remove('active');
+                    }
+                });
+            }
+        });
+    }, observerOptions);
+    
+    sections.forEach(section => observer.observe(section));
+    
+    // Smooth scroll for navigation
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
